@@ -1,0 +1,117 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Written on the Wall II, Conjecture 269 is false"
+  description: >-
+    A Lean proof that Written on the Wall II (Graffiti.pc) Conjecture 269 fails. The conjecture
+    claims that every connected C4-free graph on at least two vertices has total domination
+    number at least ceil(1 + dist_avg(C)), where C is the center and dist_avg(C) is the average
+    distance between distinct center vertices. The counterexample is Qirui Zhu and Jiayuan Wang's
+    170-vertex graph: hubs a1, b1, a2, b2 with edges a1b1 and a2b2, 21 gadgets a1 p q a2 with
+    x adjacent to a1 and p and z adjacent to a2 and q, 40 paths b1 u v b2, and one leaf at each of
+    a1 and a2. The four hubs totally dominate, while the center has 166 vertices with average
+    distance 3 + 2/13695, so the bound would be 5.
+  authors:
+    - "An Xiru"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "An Xiru"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C69", "05C35"]
+
+sources:
+  - title: "Written on the Wall II, Conjectures of Graffiti.pc"
+    authors:
+      - "Ermelinda DeLaVina"
+    id: "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html"
+    type: "website"
+    location: "Conjecture 269"
+    relationship: "background"
+    note: >-
+      States the conjecture.
+  - title: "Counterexamples to Written on the Wall II Conjecture 269"
+    authors:
+      - "Qirui Zhu"
+      - "Jiayuan Wang"
+    id: "https://doi.org/10.5281/zenodo.24724578"
+    type: "preprint"
+    location: "Zenodo preprint"
+    relationship: "formalizes"
+    note: >-
+      Gives the infinite families of counterexamples; the smallest, on 170 vertices, is
+      formalized here.
+  - title: "Formal Conjectures"
+    authors:
+      - "Google DeepMind and contributors"
+    id: "https://github.com/google-deepmind/formal-conjectures"
+    type: "repository"
+    location: "FormalConjectures/WrittenOnTheWallII/GraphConjecture269.lean"
+    relationship: "background"
+    note: >-
+      The compared statement and the definitions of total domination and of the average distance
+      in a set are copied verbatim from this repository.
+    license: "Apache-2.0"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    The compared Challenge states the negation of Conjecture 269 exactly as in Formal
+    Conjectures: it is not the case that every connected C4-free finite simple graph on at least
+    two vertices satisfies the inequality. Total domination number and average distance in a set
+    are as in Formal Conjectures; distance, eccentricity and center are Mathlib's.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - "Written on the Wall II, Conjecture 269 is false"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude (Anthropic)"
+      framework: "Claude agent sessions with Lean and Lake"
+      tool_setup: >-
+        The agent wrote the Lean definitions of the graph and the proof; every proof term is
+        checked by the Lean kernel. All distances are certified by breadth-first-search parent
+        functions, and the finite checks run in the kernel with `decide +kernel`.
+      cost:
+        wall_time: "A few hours"
+        spend_usd: "Subscription-based; exact amount not tracked"
+        hardware: "Cloud development container"
+      prompting_notes: >-
+        The human maintainer asked for formal proofs of solved statements that had none.
+  spend_usd: "Subscription-based; exact total not tracked"
+  notes: >-
+    AI-written formalization of a counterexample found by Qirui Zhu and Jiayuan Wang.
+
+fidelity:
+  divergences: >-
+    None known. The statement is the one in Formal Conjectures, including its conventions that
+    the average is over ordered pairs of distinct center vertices and that a 4-cycle need not be
+    induced.
+
+review:
+  status: "agent-reviewed and self-assessed"
+  notes: >-
+    Lean checks the proof; `#print axioms` shows only propext, Classical.choice and Quot.sound.
+    No independent specialist review is recorded.
+
+alignment:
+  namespace: "WrittenOnTheWallII.GraphConjecture269"
+  statements:
+    - source: "Written on the Wall II, Conjecture 269"
+      lean: "WrittenOnTheWallII.GraphConjecture269.conjecture269"
+      module: "Challenge"
+      status: "disproved"
+      note: >-
+        The Lean theorem is the negation of the conjecture, stated as in Formal Conjectures.
+
+acknowledgements: >-
+  Ermelinda DeLaVina's Graffiti.pc posed the conjecture; Qirui Zhu and Jiayuan Wang found the
+  counterexample.
+  The statement comes from Google DeepMind's Formal Conjectures. Built on Mathlib.

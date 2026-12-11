@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": ["WrittenOnTheWallII.GraphConjecture269.conjecture269"],
+  "definition_names": [
+    "SimpleGraph.IsTotalDominating",
+    "SimpleGraph.IsTotalNDominatingSet",
+    "SimpleGraph.totalDominationNumber",
+    "SimpleGraph.distAvgSet"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}
