@@ -4,7 +4,6 @@
   "theorem_names": ["WrittenOnTheWallII.GraphConjecture269.conjecture269"],
   "definition_names": [
     "SimpleGraph.IsTotalDominating",
-    "SimpleGraph.IsTotalNDominatingSet",
     "SimpleGraph.totalDominationNumber",
     "SimpleGraph.distAvgSet"
   ],
